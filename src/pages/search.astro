@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.map((post) => ({
+		title: post.data.title,
+		description: post.data.description,
+		url: `/blog/${post.id}/`,
+		date: post.data.pubDate,
+		tags: post.data.tags || [],
+	}));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`搜索 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.search-box {
+				margin-bottom: 1.5rem;
+			}
+			.results {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 1rem;
+			}
+			.result {
+				padding: 1.1rem 1.3rem;
+				background: rgb(var(--card));
+				border-radius: var(--radius);
+				box-shadow: var(--box-shadow);
+			}
+			.result a {
+				color: rgb(var(--black));
+				text-decoration: none;
+			}
+			.result a:hover {
+				color: var(--accent);
+			}
+			.meta {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.5rem;
+				flex-wrap: wrap;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="section-title">
+				<div>
+					<h1>搜索</h1>
+					<p class="muted">实时搜索标题、简介与标签，不需要后端。</p>
+				</div>
+			</div>
+			<div class="search-box">
+				<label class="sr-only" for="search-input">搜索</label>
+				<input id="search-input" type="search" placeholder="输入关键词…" autofocus />
+			</div>
+			<ul id="search-results" class="results"></ul>
+			<script type="application/json" id="search-data">{JSON.stringify(posts)}</script>
+			<script>
+				const data = JSON.parse(document.getElementById('search-data').textContent);
+				const list = document.getElementById('search-results');
+				const input = document.getElementById('search-input');
+
+				const render = (items) => {
+					list.innerHTML = items
+						.map(
+							(item) => `
+            <li class="result">
+              <div class="meta">
+                <a href="${item.url}">${item.title}</a>
+                <span class="pill">${new Intl.DateTimeFormat('zh-CN').format(new Date(item.date))}</span>
+              </div>
+              <p class="muted">${item.description}</p>
+              ${
+				item.tags.length
+					? `<div class="tag-list">${item.tags
+							.map((tag) => `<a class="pill" href="/tags/${tag}/">${tag}</a>`)
+							.join('')}</div>`
+					: ''
+			}
+            </li>
+          `,
+						)
+						.join('');
+				};
+
+				const filter = (q) => {
+					const key = q.trim().toLowerCase();
+					if (!key) return data;
+					return data.filter((item) => {
+						return (
+							item.title.toLowerCase().includes(key) ||
+							item.description.toLowerCase().includes(key) ||
+							item.tags.some((t) => t.toLowerCase().includes(key))
+						);
+					});
+				};
+
+				input.addEventListener('input', () => render(filter(input.value)));
+				render(data);
+			</script>
+		</main>
+		<Footer />
+	</body>
+</html>
+

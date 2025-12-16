@@ -1,54 +1,43 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600&display=swap");
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	--accent: #7c3aed;
+	--accent-dark: #5b21b6;
+	--black: 20, 24, 33;
+	--gray: 99, 112, 137;
+	--gray-light: 236, 239, 244;
+	--gray-dark: 40, 48, 61;
+	--bg: 246, 247, 251;
+	--card: 255, 255, 255;
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px
-		rgba(var(--gray), 33%);
+		0 12px 30px rgba(124, 58, 237, 0.12), 0 4px 12px rgba(var(--gray), 0.12),
+		0 1px 3px rgba(var(--black), 0.08);
+	--radius: 14px;
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
+
 body {
-	font-family: "Atkinson", sans-serif;
+	font-family: "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system,
+		sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08), transparent 25%),
+		radial-gradient(circle at 80% 0%, rgba(59, 130, 246, 0.08), transparent 30%),
+		rgb(var(--bg));
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	font-size: 19px;
 	line-height: 1.7;
 }
+
 main {
-	width: 720px;
+	width: 860px;
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
 }
+
 h1,
 h2,
 h3,
@@ -60,80 +49,159 @@ h6 {
 	line-height: 1.2;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: 2.8em;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 2.2em;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.8em;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.4em;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1.2em;
 }
+
 strong,
 b {
 	font-weight: 700;
 }
+
 a {
 	color: var(--accent);
 }
 a:hover {
-	color: var(--accent);
+	color: var(--accent-dark);
 }
+
 p {
 	margin-bottom: 1em;
 }
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.6em;
 }
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
+
+textarea,
 input {
 	font-size: 16px;
+	font-family: inherit;
 }
+
+input[type="search"],
+input[type="text"] {
+	width: 100%;
+	padding: 0.85em 1em;
+	border: 1px solid rgba(var(--gray), 0.25);
+	border-radius: var(--radius);
+	background: rgb(var(--card));
+	box-sizing: border-box;
+}
+
 table {
 	width: 100%;
 }
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 10px;
 }
+
 code {
-	padding: 2px 5px;
+	padding: 2px 6px;
 	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	border-radius: 6px;
 }
+
 pre {
 	padding: 1.5em;
-	border-radius: 8px;
+	border-radius: var(--radius);
+	background: rgb(var(--card));
+	box-shadow: var(--box-shadow);
 }
 pre > code {
 	all: unset;
 }
+
 blockquote {
 	border-left: 4px solid var(--accent);
 	padding: 0 0 0 20px;
 	margin: 0;
-	font-size: 1.333em;
+	font-size: 1.1em;
+	color: rgb(var(--gray));
 }
+
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid rgba(var(--gray), 0.25);
 }
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	padding: 0.25em 0.7em;
+	border-radius: 999px;
+	background: rgba(124, 58, 237, 0.08);
+	color: var(--accent-dark);
+	font-size: 0.85em;
+	text-decoration: none;
+}
+
+.pill:hover {
+	background: rgba(124, 58, 237, 0.14);
+	color: var(--accent-dark);
+}
+
+.tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 1.2rem;
+}
+
+.card {
+	background: rgb(var(--card));
+	border-radius: var(--radius);
+	padding: 1.2rem;
+	box-shadow: var(--box-shadow);
+}
+
+.muted {
+	color: rgb(var(--gray));
+}
+
+.section-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.link-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	background: var(--accent);
+	color: white;
+	padding: 0.75em 1.1em;
+	border-radius: var(--radius);
+	text-decoration: none;
+	font-weight: 600;
+	box-shadow: var(--box-shadow);
+}
+
+.link-button:hover {
+	background: var(--accent-dark);
+	color: white;
 }
 
 .sr-only {
@@ -144,12 +212,18 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
 	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+	body {
+		font-size: 17px;
+	}
+	main {
+		padding: 1.5em 1em 2em 1em;
+		width: 100%;
+	}
 }

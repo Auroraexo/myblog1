@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const grouped = posts.reduce((acc, post) => {
+	const year = post.data.pubDate.getFullYear();
+	acc[year] = acc[year] || [];
+	acc[year].push(post);
+	return acc;
+}, {} as Record<number, typeof posts>);
+
+const years = Object.keys(grouped)
+	.map(Number)
+	.sort((a, b) => b - a);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`归档 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.year {
+				margin-bottom: 2rem;
+				padding: 1.25rem;
+				background: rgb(var(--card));
+				border-radius: var(--radius);
+				box-shadow: var(--box-shadow);
+			}
+			.year h2 {
+				margin-bottom: 0.5rem;
+			}
+			.list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 0.75rem;
+			}
+			.item {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+			.meta {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				flex-wrap: wrap;
+			}
+			.meta a {
+				color: rgb(var(--black));
+				text-decoration: none;
+			}
+			.meta a:hover {
+				color: var(--accent);
+			}
+			.count {
+				color: rgb(var(--gray));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="section-title">
+				<div>
+					<h1>归档</h1>
+					<p class="muted">按年份浏览所有文章。</p>
+				</div>
+			</div>
+			{years.map((year) => (
+				<section class="year">
+					<h2>
+						{year} <span class="count">({grouped[year].length})</span>
+					</h2>
+					<ul class="list">
+						{grouped[year].map((post) => (
+							<li class="item">
+								<div class="meta">
+									<span class="pill">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+								</div>
+								{post.data.tags?.length ? (
+									<div class="tag-list">
+										{post.data.tags.map((tag) => (
+											<a class="pill" href={`/tags/${tag}/`}>{tag}</a>
+										))}
+									</div>
+								) : null}
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+		</main>
+		<Footer />
+	</body>
+</html>
+

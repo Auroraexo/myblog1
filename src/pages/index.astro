@@ -6,43 +6,107 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 2rem;
+				align-items: center;
+			}
+			.hero-card {
+				background: rgb(var(--card));
+				border-radius: var(--radius);
+				padding: 2rem;
+				box-shadow: var(--box-shadow);
+			}
+			.list {
+				list-style: none;
+				padding: 0;
+				margin: 1.5rem 0 0 0;
+				display: grid;
+				gap: 0.75rem;
+			}
+			.list li {
+				display: flex;
+				gap: 0.5rem;
+				align-items: flex-start;
+			}
+			.badge {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				background: rgba(124, 58, 237, 0.12);
+				color: var(--accent-dark);
+				font-weight: 700;
+			}
+			.actions {
+				display: flex;
+				gap: 0.75rem;
+				margin-top: 1.5rem;
+				flex-wrap: wrap;
+			}
+			.sub {
+				color: rgb(var(--gray));
+				margin-top: 0.25rem;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero">
+				<div class="hero-card">
+					<p class="pill">你好，我是博主</p>
+					<h1>记录前端、效率工具与生活观察</h1>
+					<p>
+						这里是我的个人博客，分享实战笔记、开源踩坑、以及工作流优化的思考。所有页面都已中文化，支持归档、标签、搜索、友链与留言。
+					</p>
+					<div class="actions">
+						<a class="link-button" href="/blog">开始阅读</a>
+						<a class="pill" href="/about">关于我</a>
+					</div>
+					<p class="sub">RSS 订阅：/rss.xml</p>
+				</div>
+				<div class="hero-card">
+					<h3>导航速览</h3>
+					<ul class="list">
+						<li>
+							<span class="badge">1</span>
+							<div>
+								<strong>最新文章</strong>
+								<div class="sub">按发布时间排序的博客列表</div>
+							</div>
+						</li>
+						<li>
+							<span class="badge">2</span>
+							<div>
+								<strong>归档 & 标签</strong>
+								<div class="sub">按年份、主题快速检索</div>
+							</div>
+						</li>
+						<li>
+							<span class="badge">3</span>
+							<div>
+								<strong>搜索</strong>
+								<div class="sub">本地即时搜索标题和简介</div>
+							</div>
+						</li>
+						<li>
+							<span class="badge">4</span>
+							<div>
+								<strong>友链 & 留言</strong>
+								<div class="sub">和朋友互通、读者评论互动</div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</section>
 		</main>
 		<Footer />
 	</body>

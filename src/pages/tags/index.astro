@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = await getCollection('blog');
+const tagMap = new Map<string, number>();
+posts.forEach((post) => {
+	(post.data.tags || []).forEach((tag) => {
+		tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
+	});
+});
+
+const tags = Array.from(tagMap.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`标签 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.tags {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 1rem;
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.tag-card {
+				background: rgb(var(--card));
+				border-radius: var(--radius);
+				padding: 1rem 1.2rem;
+				box-shadow: var(--box-shadow);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.tag-card:hover {
+				color: var(--accent);
+			}
+			.count {
+				color: rgb(var(--gray));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="section-title">
+				<div>
+					<h1>标签</h1>
+					<p class="muted">按主题浏览文章。</p>
+				</div>
+			</div>
+			<ul class="tags">
+				{tags.map(([tag, count]) => (
+					<li>
+						<a class="tag-card" href={`/tags/${tag}/`}>
+							<span>{tag}</span>
+							<span class="count">{count} 篇</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+

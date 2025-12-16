@@ -1,0 +1,67 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const friends = [
+	{
+		name: 'Astro 官方',
+		desc: '现代静态站点生成框架。',
+		link: 'https://astro.build/',
+	},
+	{
+		name: 'MDN Docs',
+		desc: 'Web 技术权威文档。',
+		link: 'https://developer.mozilla.org/',
+	},
+	{
+		name: 'Tailwind CSS',
+		desc: '实用类优先的 CSS 框架。',
+		link: 'https://tailwindcss.com/',
+	},
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`友链 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.card a {
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.card a:hover {
+				color: var(--accent);
+			}
+			.card small {
+				color: rgb(var(--gray));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="section-title">
+				<div>
+					<h1>友链</h1>
+					<p class="muted">欢迎互换友链，留言或邮件联系即可。</p>
+				</div>
+			</div>
+			<div class="grid">
+				{friends.map((friend) => (
+					<div class="card">
+						<a href={friend.link} target="_blank" rel="noreferrer">
+							<h3>{friend.name}</h3>
+							<p class="muted">{friend.desc}</p>
+							<small>{friend.link}</small>
+						</a>
+					</div>
+				))}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+

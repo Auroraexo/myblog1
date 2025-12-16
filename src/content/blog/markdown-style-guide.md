@@ -1,8 +1,11 @@
 ---
-title: 'Markdown Style Guide'
-description: 'Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.'
+title: 'Markdown 写作样例'
+description: '展示在 Astro 中常用的 Markdown/MDX 写法。'
 pubDate: 'Jun 19 2024'
 heroImage: '../../assets/blog-placeholder-1.jpg'
+tags:
+  - 写作
+  - Markdown
 ---
 
 Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.

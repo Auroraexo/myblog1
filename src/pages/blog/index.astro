@@ -13,9 +13,9 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`文章 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 		<style>
 			main {
 				width: 960px;
@@ -23,13 +23,17 @@ const posts = (await getCollection('blog')).sort(
 			ul {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 2rem;
+				gap: 1.5rem;
 				list-style-type: none;
 				margin: 0;
 				padding: 0;
 			}
 			ul li {
-				width: calc(50% - 1rem);
+				width: calc(50% - 0.75rem);
+				background: rgb(var(--card));
+				border-radius: var(--radius);
+				box-shadow: var(--box-shadow);
+				overflow: hidden;
 			}
 			ul li * {
 				text-decoration: none;
@@ -37,14 +41,13 @@ const posts = (await getCollection('blog')).sort(
 			}
 			ul li:first-child {
 				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
+				margin-bottom: 0.5rem;
 			}
 			ul li:first-child img {
 				width: 100%;
 			}
 			ul li:first-child .title {
-				font-size: 2.369rem;
+				font-size: 2rem;
 			}
 			ul li img {
 				margin-bottom: 0.5rem;
@@ -52,6 +55,7 @@ const posts = (await getCollection('blog')).sort(
 			}
 			ul li a {
 				display: block;
+				padding: 0 1.25rem 1.25rem 1.25rem;
 			}
 			.title {
 				margin: 0;
@@ -69,13 +73,23 @@ const posts = (await getCollection('blog')).sort(
 			ul a:hover img {
 				box-shadow: var(--box-shadow);
 			}
+			.meta {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+			.subtitle {
+				color: rgb(var(--gray));
+				margin: 0 0 1.5rem 0;
+			}
 			@media (max-width: 720px) {
 				ul {
-					gap: 0.5em;
+					gap: 1em;
 				}
 				ul li {
 					width: 100%;
-					text-align: center;
 				}
 				ul li:first-child {
 					margin-bottom: 0;
@@ -89,6 +103,13 @@ const posts = (await getCollection('blog')).sort(
 	<body>
 		<Header />
 		<main>
+			<div class="section-title">
+				<div>
+					<h1>最新文章</h1>
+					<p class="subtitle">按时间倒序展示，支持标签、归档与搜索。</p>
+				</div>
+				<a class="pill" href="/rss.xml">RSS 订阅</a>
+			</div>
 			<section>
 				<ul>
 					{
@@ -98,10 +119,20 @@ const posts = (await getCollection('blog')).sort(
 									{post.data.heroImage && (
 										<Image width={720} height={360} src={post.data.heroImage} alt="" />
 									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
+									<div class="meta">
+										<h4 class="title">{post.data.title}</h4>
+										<p class="date">
+											<FormattedDate date={post.data.pubDate} />
+										</p>
+									</div>
+									<p class="date">{post.data.description}</p>
+									{post.data.tags?.length ? (
+										<div class="tag-list">
+											{post.data.tags.map((tag) => (
+												<a class="pill" href={`/tags/${tag}/`}>{tag}</a>
+											))}
+										</div>
+									) : null}
 								</a>
 							</li>
 						))
